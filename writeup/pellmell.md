@@ -1,3 +1,11 @@
+---
+title: "PellMell"
+date: 12-16-2026
+excerpt: HackTheBox Challenge - Insane
+cover: ../uploads/cover_pellmell.jpg
+tags: biased-nonce ECDSA leakage, lattice-based partial prime exposure attack
+---
+
 Welcome back to my writeup! It's been a while since my last writeup, but we're finally back with another interesting challenge! This time, we'll be diving into a rather unconventional cryptographic challenge that combines multiple mathematical concepts and cryptographic weaknesses into one complex attack chain.
 
 Before we begin, bear with me because this one is going to get quite complex! We'll be dealing with some non-trivial cryptographic concepts, mathematical relationships, and a few techniques that require careful analysis. I'll do my best to break everything down step by step so we can understand not just how the solution works, but also why it works.
