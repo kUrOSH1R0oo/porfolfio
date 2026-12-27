@@ -99,6 +99,8 @@
         <section id="certifications">
             <div class="section-heading">
                 <span class="eyebrow">$ cat credentials.log</span>
+            </div>
+            <div class="credentials-layout">
                 <div class="certification-category">
                     <h3>Achievements</h3>
                     <ul>
@@ -113,6 +115,22 @@
                         <li>Top 1 scorer in the Hack4Gov 2025 Regionals.</li>
                         <li>Top 6 in the Hack4Gov 2025 Nationals.</li>
                     </ul>
+                </div>
+
+                <div class="certification-category certs-box">
+                    <h3>Certifications</h3>
+                    <div class="cert-list">
+                        <!-- To add a certificate: copy one whole <button> block and change
+                             data-full (PNG in /uploads), data-title, data-desc, data-verify and the <img> src. -->
+                        <button type="button" class="cert-badge cert-item"
+                                data-full="uploads/cert_cpts.png"
+                                data-title="HTB Certified Penetration Testing Specialist (CPTS)"
+                                data-desc="Issued by Hack The Box"
+                                data-verify="PASTE_VERIFICATION_LINK_HERE">
+                            <img src="uploads/cert_cpts.png" alt="" onerror="this.classList.add('missing')">
+                            <span><strong>HTB CPTS</strong><small>Hack The Box</small></span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -212,6 +230,7 @@
             <div class="lightbox-caption">
                 <h3 id="lightboxTitle"></h3>
                 <p id="lightboxDesc"></p>
+                <a id="lightboxVerify" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-download" hidden>Verify Certificate ↗</a>
                 <a id="lightboxDownload" href="#" download class="lightbox-download">Open Full Image ↗</a>
             </div>
         </div>
