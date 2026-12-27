@@ -161,6 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
             lightboxDesc.textContent = desc || '';
             lightboxDownload.href = full;
 
+            const verify = document.getElementById('lightboxVerify');
+            const link = badge.dataset.verify || '';
+            verify.hidden = !/^https?:\/\//.test(link);
+            verify.href = verify.hidden ? '#' : link;
+
             lastFocused = document.activeElement;
             lightbox.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
