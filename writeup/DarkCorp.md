@@ -1,4 +1,11 @@
-# HackTheBox DarkCorp — Writeup
+---
+title: "DarkCorp"
+date: 12-20-2026
+excerpt: HackTheBox Writeup
+cover: ../uploads/cover_darkcorp.jpg
+tags:
+---
+
 
 Welcome back to another machine walkthrough! Today, we'll be exploring **DarkCorp**, a retired Insane-difficulty machine from Hack The Box. This machine is particularly worth documenting because of its complexity and the way it simulates a realistic corporate environment. Unlike machines that rely on a straightforward exploitation path, DarkCorp requires chaining multiple vulnerabilities, understanding different authentication mechanisms, and carefully enumerating the infrastructure to uncover opportunities for lateral movement and privilege escalation.
 
