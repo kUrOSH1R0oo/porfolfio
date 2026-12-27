@@ -1,6 +1,6 @@
 // Anime mascot for write-up pages: greets on open, then returns every minute.
 (function () {
-    const IMAGE = 'assets/anime_girl_hi_greens.svg';
+    const IMAGE = 'assets/mascot_girl.svg';
     const MESSAGE = 'Enjoy Reading my master\u2019s writeups!!^^';
     const EVERY_MS = 60 * 1000;
     const STAY_MS = 9 * 1000;
@@ -9,28 +9,46 @@
     // entry.html is shared with the blog, so skip blog posts
     if (location.pathname.includes('entry') && params.get('type') !== 'writeup') return;
 
+    const font = document.createElement('link');
+    font.rel = 'stylesheet';
+    font.href = 'https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@1,700&display=swap';
+    document.head.appendChild(font);
+
     const style = document.createElement('style');
     style.textContent = `
-        .mascot { position: fixed; right: 8px; bottom: 8px; z-index: 95; width: 190px; visibility: hidden;
-            transform: translateY(calc(200% + 20px)); transition: transform .6s cubic-bezier(.34,1.56,.64,1), visibility 0s .6s; pointer-events: none; }
+        .mascot { position: fixed; right: 0; bottom: 0; z-index: 95; width: 220px; visibility: hidden; pointer-events: none;
+            transform: translateY(calc(200% + 20px)); transition: transform .6s cubic-bezier(.34,1.56,.64,1), visibility 0s .6s; }
         .mascot.show { visibility: visible; transform: none; transition: transform .6s cubic-bezier(.34,1.56,.64,1); }
-        .mascot img { display: block; box-sizing: border-box; width: 100%; height: auto; background: #fff; border: 3px solid #00ff7f; border-radius: 18px; box-shadow: 0 0 18px rgba(0,255,127,.45); }
-        .mascot-bubble { position: absolute; right: 34%; bottom: calc(100% + 6px); width: 190px; padding: 22px 18px; text-align: center;
-            font: 700 15px/1.4 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive; color: #07110c; background: #fff;
-            border: 3px solid #07110c; border-radius: 50%; box-shadow: 0 0 0 2px #00ff7f, 0 0 18px rgba(0,255,127,.45); }
-        .mascot-bubble::after { content: ''; position: absolute; right: 8px; bottom: -6px; width: 26px; height: 22px;
-            background: #fff; border-right: 3px solid #07110c; transform: skew(38deg) rotate(12deg); }
-        .mascot button { position: absolute; top: 0; right: 0; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+        .mascot img { display: block; width: 100%; height: auto; }
+        .mascot-say { position: absolute; right: 52%; bottom: 84%; width: 230px; height: 174px; }
+        .mascot.show .mascot-say { animation: mascot-pop .45s .45s cubic-bezier(.34,1.8,.64,1) both; transform-origin: 85% 100%; }
+        .mascot-say svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+            filter: drop-shadow(0 0 10px rgba(0,255,127,.55)); }
+        .mascot-bubble { position: absolute; left: 12%; right: 12%; top: 13%; height: 60%; display: grid; place-content: center;
+            text-align: center; text-transform: uppercase; color: #0a0a0a;
+            font: italic 700 16px/1.2 'Comic Neue', 'Comic Sans MS', cursive; }
+        .mascot button { position: absolute; top: 4px; right: 6px; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
             background: #0b100f; color: #00ff7f; border: 1px solid #00b35a; pointer-events: auto; }
-        @media (max-width: 600px) { .mascot { width: 130px; } .mascot-bubble { width: 160px; padding: 16px 12px; font-size: 13px; } }
-        @media (prefers-reduced-motion: reduce) { .mascot, .mascot.show { transition: none; } }
+        @keyframes mascot-pop { from { opacity: 0; transform: scale(.3); } }
+        @media (max-width: 600px) { .mascot { width: 140px; } .mascot-say { width: 170px; height: 129px; right: 45%; }
+            .mascot-bubble { font-size: 12px; } }
+        @media (prefers-reduced-motion: reduce) { .mascot, .mascot.show { transition: none; } .mascot.show .mascot-say { animation: none; } }
     `;
     document.head.appendChild(style);
 
     const box = document.createElement('div');
     box.className = 'mascot';
-    box.innerHTML = `<div class="mascot-bubble" role="status"></div>
-        <img alt="Anime girl waving hello" width="640" height="640">
+    // Hand-inked oval with a tail pointing down at her, plus a second loose ink stroke
+    box.innerHTML = `<div class="mascot-say">
+            <svg viewBox="0 0 230 174" aria-hidden="true">
+                <path fill="#fff" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"
+                    d="M112 6C176 3 225 38 224 78C224 108 204 128 178 139Q186 158 205 171Q170 165 147 148C136 151 124 152 112 151C50 153 5 120 6 79C5 39 51 8 112 6Z"/>
+                <path fill="none" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"
+                    d="M28 38C52 14 92 3 130 7M214 104C204 124 188 135 172 141M12 96C19 116 36 132 60 142"/>
+            </svg>
+            <div class="mascot-bubble" role="status"></div>
+        </div>
+        <img alt="Anime girl waving hello" width="600" height="600">
         <button type="button" aria-label="Close mascot">\u2715</button>`;
     document.body.appendChild(box);
 
