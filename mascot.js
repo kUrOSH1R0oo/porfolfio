@@ -1,7 +1,13 @@
 // Anime mascot for write-up pages: greets on open, then returns every minute.
 (function () {
     const IMAGE = 'assets/mascot_girl.svg';
-    const MESSAGE = 'Enjoy Reading my master\u2019s writeups!!^^';
+    const MESSAGES = [
+        'Enjoy reading my master\u2019s writeups!!^^',
+        'Typing it yourself makes you stronger, ne~? \u2661',
+        'Ctrl+C can\u2019t copy master\u2019s brain, ehehe~',
+        'Peeking is okay\u2026 but try it first, okay? >//<',
+        'Understand the why, not just the flag~!'
+    ];
     const EVERY_MS = 60 * 1000;
     const STAY_MS = 9 * 1000;
 
@@ -27,8 +33,6 @@
         .mascot-bubble { position: absolute; left: 12%; right: 12%; top: 13%; height: 60%; display: grid; place-content: center;
             text-align: center; text-transform: uppercase; color: #0a0a0a;
             font: italic 700 16px/1.2 'Comic Neue', 'Comic Sans MS', cursive; }
-        .mascot button { position: absolute; top: 4px; right: 6px; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
-            background: #0b100f; color: #00ff7f; border: 1px solid #00b35a; pointer-events: auto; }
         @keyframes mascot-pop { from { opacity: 0; transform: scale(.3); } }
         @media (max-width: 600px) { .mascot { width: 140px; } .mascot-say { width: 170px; height: 129px; right: 45%; }
             .mascot-bubble { font-size: 12px; } }
@@ -48,12 +52,22 @@
             </svg>
             <div class="mascot-bubble" role="status"></div>
         </div>
-        <img alt="Anime girl waving hello" width="600" height="600">
-        <button type="button" aria-label="Close mascot">\u2715</button>`;
+        <img alt="Anime girl waving hello" width="600" height="600">`;
     document.body.appendChild(box);
 
     const bubble = box.querySelector('.mascot-bubble');
     let hideTimer;
+    let queue = [];
+    let last = '';
+    // Random order, all five before any repeats, and never the same line twice in a row
+    const nextMessage = () => {
+        if (!queue.length) {
+            queue = [...MESSAGES].sort(() => Math.random() - 0.5);
+            if (queue[queue.length - 1] === last) queue.reverse();
+        }
+        last = queue.pop();
+        return last;
+    };
     const hide = () => box.classList.remove('show');
     const img = box.querySelector('img');
     const show = () => {
@@ -65,12 +79,11 @@
             return;
         }
         clearTimeout(hideTimer);
-        bubble.textContent = MESSAGE;
+        bubble.textContent = nextMessage();
         box.classList.add('show');
         hideTimer = setTimeout(hide, STAY_MS);
     };
 
-    box.querySelector('button').addEventListener('click', hide);
     setInterval(show, EVERY_MS);
     setTimeout(show, 500); // greet as soon as the page opens
 })();
