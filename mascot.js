@@ -1,6 +1,6 @@
 // Anime mascot for write-up pages: greets on open, then returns every minute.
 (function () {
-    const IMAGE = 'assets/anime_girl_hi_green.svg';
+    const IMAGE = 'assets/anime_girl_hi_greens.svg';
     const MESSAGE = 'Enjoy Reading my master\u2019s writeups!!^^';
     const EVERY_MS = 60 * 1000;
     const STAY_MS = 9 * 1000;
