@@ -22,19 +22,19 @@
 
     const style = document.createElement('style');
     style.textContent = `
-        .mascot { position: fixed; right: 0; bottom: 0; z-index: 95; width: 220px; visibility: hidden; pointer-events: none;
+        .mascot { position: fixed; left: 0; bottom: 0; z-index: 95; width: 220px; visibility: hidden; pointer-events: none;
             transform: translateY(calc(200% + 20px)); transition: transform .6s cubic-bezier(.34,1.56,.64,1), visibility 0s .6s; }
         .mascot.show { visibility: visible; transform: none; transition: transform .6s cubic-bezier(.34,1.56,.64,1); }
         .mascot img { display: block; width: 100%; height: auto; }
-        .mascot-say { position: absolute; right: 52%; bottom: 84%; width: 230px; height: 174px; }
-        .mascot.show .mascot-say { animation: mascot-pop .45s .45s cubic-bezier(.34,1.8,.64,1) both; transform-origin: 85% 100%; }
-        .mascot-say svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+        .mascot-say { position: absolute; left: 52%; bottom: 84%; width: 230px; height: 174px; }
+        .mascot.show .mascot-say { animation: mascot-pop .45s .45s cubic-bezier(.34,1.8,.64,1) both; transform-origin: 15% 100%; }
+        .mascot-say svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: scaleX(-1);
             filter: drop-shadow(0 0 10px rgba(0,255,127,.55)); }
         .mascot-bubble { position: absolute; left: 12%; right: 12%; top: 13%; height: 60%; display: grid; place-content: center;
             text-align: center; text-transform: uppercase; color: #0a0a0a;
             font: italic 700 16px/1.2 'Comic Neue', 'Comic Sans MS', cursive; }
         @keyframes mascot-pop { from { opacity: 0; transform: scale(.3); } }
-        @media (max-width: 600px) { .mascot { width: 140px; } .mascot-say { width: 170px; height: 129px; right: 45%; }
+        @media (max-width: 600px) { .mascot { width: 140px; } .mascot-say { width: 170px; height: 129px; left: 45%; }
             .mascot-bubble { font-size: 12px; } }
         @media (prefers-reduced-motion: reduce) { .mascot, .mascot.show { transition: none; } .mascot.show .mascot-say { animation: none; } }
     `;
