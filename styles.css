@@ -1531,3 +1531,20 @@ footer {
     opacity: 1;
     transform: translate(-50%, 0);
 }
+
+/* Achievements + Certifications */
+.credentials-layout { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
+.credentials-layout .certification-category { margin: 0; }
+.cert-list { display: grid; gap: 12px; }
+.cert-item { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px; font: inherit; text-align: left; color: var(--text); background: var(--panel-solid); border: 1px solid var(--panel-border); border-radius: var(--radius-sm); cursor: pointer; }
+.cert-item:hover, .cert-item:focus-visible { border-color: var(--accent); }
+.cert-item img { width: 92px; height: 66px; object-fit: contain; }
+.cert-item img.missing { visibility: hidden; }
+.cert-item small { display: block; color: var(--text-dim); }
+.lightbox-download[hidden] { display: none; }
+.lightbox-caption .lightbox-download { margin: 4px 6px; }
+
+/* Write-up platform filter */
+button.category-pill { cursor: pointer; }
+.category-pill[aria-pressed="true"] { color: var(--accent) !important; border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+.category-section[hidden] { display: none; }
