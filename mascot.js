@@ -1,4 +1,4 @@
-// Anime mascot for write-up pages. Preview instantly with ?mascot=now in the URL.
+// Anime mascot for write-up pages: greets on open, then returns every minute.
 (function () {
     const IMAGE = 'assets/anime_girl_hi_green.svg';
     const MESSAGE = 'Enjoy Reading my master\u2019s writeups!!^^';
@@ -54,5 +54,5 @@
 
     box.querySelector('button').addEventListener('click', hide);
     setInterval(show, EVERY_MS);
-    if (params.get('mascot') === 'now') setTimeout(show, 500);
+    setTimeout(show, 500); // greet as soon as the page opens
 })();
