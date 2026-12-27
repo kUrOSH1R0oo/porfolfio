@@ -3,7 +3,7 @@ title: "DarkCorp"
 date: 12-20-2026
 excerpt: HackTheBox Writeup
 cover: ../uploads/cover_darkcorp.jpg
-tags:
+tags: CVE-2024-42009, PostgreSQL SQL Injection to RCE, ADCS ESC8, Shadow Credentials
 ---
 
 
