@@ -146,7 +146,7 @@ Beyond the expected loopback and wired `eth0` interfaces, the workstation also e
 
 Before diving into the wireless side, we also take a moment to check what's reachable over the browser on this desktop session, since a "workstation" at an airport gate plausibly has a captive portal or internal web application bound to it.
 
-![](screenshots/layover2.png)
+![](../screenshots/layover2.png)
 
 The browser shows a captive-portal-style page for "HTB International · Passenger WiFi," confirming that we are connected to (or at least able to browse) a wireless network tied to this fictional airport's public WiFi infrastructure. This is strong confirmation that our earlier observation about the wireless interfaces was correct — there genuinely is a wireless network in play here, and it is presented to us as the kind of open guest WiFi that ordinary passengers would use at an airport terminal. We also note a staff notice embedded in the page pointing at an internal "Miles" portal, which we will return to later once we have credentials to use against it.
 
@@ -367,19 +367,19 @@ This single intercepted login is the pivot point of the entire wireless phase: i
 
 Let's go back to the web app portal earlier, notice these note:
 
-![](screenshots/layover3.png)
+![](../screenshots/layover3.png)
 
 This staff notice reiterates the exact URL we already saw show up in our packet capture — `http://portal.international.htb/miles/` — confirming that the login request we intercepted really was aimed at this internal employee-facing portal, and giving us a convenient, clickable entry point into it directly from the captive portal page.
 
 Same URL we've got during our capture now let's login using jenny's credentials:
 
-![](screenshots/layover4.png)
+![](../screenshots/layover4.png)
 
 We submit `jenny` as the membership ID/email alongside the recovered password, `Fl1ghtDeck2026!`, on the Miles member sign-in form.
 
 Now let's login:
 
-![](screenshots/layover5.png)
+![](../screenshots/layover5.png)
 
 We're in!! But there's nothing useful here.. The authenticated session simply shows us Jenny Crawford's frequent-flyer dashboard — her mileage balance, lounge access tier, an upcoming booking confirmation code, and recent flight activity. None of this is directly exploitable; it's the kind of ordinary, low-privilege customer-facing data we would expect a loyalty-program member to see, with nothing resembling an injection point, file upload, or administrative function exposed anywhere on the page.
 
@@ -387,13 +387,13 @@ Since the member-facing side of the application is a dead end, we turn our atten
 
 Now let's look at the admin interface:
 
-![](screenshots/layover6.png)
+![](../screenshots/layover6.png)
 
 Navigating to `/admin/login` reveals a completely separate authentication form, and the small "craft cms" logo at the bottom of the page is the first explicit confirmation of what content-management platform is actually powering this site: Craft CMS, a PHP-based CMS built on the Yii2 framework. Given that `jenny` is an authenticated member of staff at this fictional airline and CMS admin panels are frequently reused by the same personnel who manage customer-facing accounts, it's worth testing whether her credentials carry over to this separate login as well.
 
 Now let's use `jenny`'s credentials:
 
-![](screenshots/layover7.png)
+![](../screenshots/layover7.png)
 
 We're in!! The credential reuse pays off immediately, and we land on the Craft CMS administrative dashboard. Critically, the footer of the dashboard explicitly discloses the exact product and version running on the backend:
 
