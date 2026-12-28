@@ -159,6 +159,25 @@
         if (els.toc) els.toc.style.display = 'none';
     }
 
+    // Shown instead of the content while a box is still active
+    function showLocked() {
+        document.body.classList.add('box-locked');
+        document.querySelector('.mascot')?.classList.remove('show');
+        if (els.toc) els.toc.style.display = 'none';
+        els.body.innerHTML = `
+            <div class="locked-box">
+                <div class="locked-say">
+                    <svg viewBox="0 0 230 174" aria-hidden="true">
+                        <path fill="#fff" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"
+                            d="M112 6C176 3 225 38 224 78C224 108 204 128 178 139Q186 158 205 171Q170 165 147 148C136 151 124 152 112 151C50 153 5 120 6 79C5 39 51 8 112 6Z"/>
+                    </svg>
+                    <p>Solve it yourself first, will you?! &gt;//&lt;</p>
+                </div>
+                <img src="assets/mascot_hmph.svg" alt="Pouting anime girl with folded arms" width="600" height="600">
+                <small>This box is still active. The write-up will be posted once it retires.</small>
+            </div>`;
+    }
+
     function buildToc() {
         if (!els.body || !els.tocInner) return;
 
@@ -285,6 +304,10 @@
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const raw = await res.text();
             const body = stripFrontMatter(raw);
+            if (type === 'writeup' && /box\s+(is\s+)?still\s+active/i.test(raw)) {
+                showLocked();
+                return;
+            }
             const { text: bodyWithoutMermaid, store: mermaidStore } = protectMermaid(body);
             const { text: bodyWithPlaceholders, store: mathStore } = protectMathOutsideCode(bodyWithoutMermaid);
             let html = window.marked ? window.marked.parse(bodyWithPlaceholders) : escapeHtml(bodyWithPlaceholders);
