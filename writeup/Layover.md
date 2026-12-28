@@ -89,7 +89,7 @@ Since port 3389 is open and the account didn't work over SSH, we try authenticat
 Either tool will establish the same underlying session; we opt to use Remmina for this engagement purely because of its graphical interface, which makes it easier to interact with the desktop environment and take screenshots as we go.
 
 
-![](screenshots/layover1.png)
+![](../screenshots/layover1.png)
 
 The connection succeeds, and we are dropped into a full graphical Linux desktop session running as the `contractor` user — confirming our earlier suspicion that the "Terminal Service" banner on port 3389 belongs to a Linux-based remote desktop stack (most likely xrdp) rather than genuine Windows RDP. This gives us an interactive foothold on the box, which we immediately use to open a terminal and confirm our identity and the nature of the underlying system.
 
