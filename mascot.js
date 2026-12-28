@@ -71,7 +71,12 @@
     const hide = () => box.classList.remove('show');
     const img = box.querySelector('img');
     const show = () => {
-        if (document.hidden) return;
+        if (document.hidden || document.body.classList.contains('box-locked')) return;
+        // Wait until the write-up has loaded, so we know whether its box is still active
+        if (document.querySelector('.entry-loading')) {
+            setTimeout(show, 300);
+            return;
+        }
         // The picture is large, so download it only when she first appears
         if (!img.getAttribute('src')) {
             img.onload = show;
