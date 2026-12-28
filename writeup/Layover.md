@@ -5,6 +5,8 @@ cover: ../uploads/cover_layover.jpg
 tags: "Confidential"
 ---
 
+Box still active
+
 Layover is a medium-difficulty HackTheBox machine built around an airport/airline theme. Rather than relying on a single, isolated vulnerability, the box forces us to chain together several distinct techniques in order to reach full compromise: enumerating a simulated wireless environment, passively intercepting WiFi traffic to recover a plaintext credential, abusing that credential against a Craft CMS instance to gain remote code execution, recovering an encrypted application secret from the CMS's own database and decrypting it with a key pulled from its configuration file, pivoting laterally into an internal network segment using the recovered secret, and finally escalating privileges on that internal host through a real-world CVE affecting the CUPS printing service. Each stage depends directly on the one before it, so we have documented every step in the order it was actually performed, along with the reasoning that led us from one foothold to the next.
 
 ## Reconnaissance
