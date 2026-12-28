@@ -169,7 +169,7 @@
                 <div class="locked-say">
                     <svg viewBox="0 0 230 174" aria-hidden="true">
                         <path fill="#fff" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"
-                            d="M112 6C176 3 225 38 224 78C224 108 204 128 178 139Q186 158 205 171Q170 165 147 148C136 151 124 152 112 151C50 153 5 120 6 79C5 39 51 8 112 6Z"/>
+                            d="M112 6C176 3 225 38 224 78C224 120 184 145 135 150Q123 163 112 173Q114 162 103 151C48 150 5 119 6 79C5 39 51 8 112 6Z"/>
                     </svg>
                     <p>Solve it yourself first, will you?! &gt;//&lt;</p>
                 </div>
